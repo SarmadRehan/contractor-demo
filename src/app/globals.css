@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* No client brand here: this is a generic sample. The default accent is tape-measure gold (#e0a82e);
+   `?color=` replaces every accent value at runtime (src/lib/color.ts derives them and keeps text at
+   WCAG AA). The defaults below are accentTokens("e0a82e"). */
+@theme {
+  --color-accent: #e0a82e;
+  --color-accent-hover: #e6b958;
+  --color-on-accent: #000000;
+  --color-accent-on-dark: #e0a82e;
+  --color-accent-on-light: #82611b;
+
+  /* Fixed neutrals: black, graphite and concrete, like a truck, its toolbox and the slab. */
+  --color-graphite: #1c1d1f;
+  --color-seam: #3a3c40;
+  --color-steel: #b3b6ba;
+  --color-concrete: #e4e5e3;
+  --color-joint: #85888b;
+  --color-slate: #45484c;
+}
+
+/* `inline` so utilities reference the next/font variable directly rather than resolving it on :root. */
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Truck-door lettering: Archivo's own condensed width, so one family covers headlines and text. */
+@utility headline {
+  font-stretch: 76%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
+}
+
+body {
+  background: #000;
+  color: #fff;
+}
+
+/* Set by the inline head script only when the link carries settings, and cleared once they are
+   applied (or after 2.5s), so a prospect never sees the sample name flash before their own. */
+html.p-pending body {
+  opacity: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent-on-dark);
+  outline-offset: 3px;
+}
+.on-light :focus-visible {
+  outline-color: var(--color-accent-on-light);
+}
+.on-accent :focus-visible {
+  outline-color: var(--color-on-accent);
+}
+
+/* Registered so the opening pull of the tape can be animated as one number. */
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 42%;
+}
+.tape-intro {
+  transition: --cut 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+/* Inch marks: one inch is 2.5rem, with half-inch and quarter-inch ticks. */
+.tape-blade {
+  background:
+    repeating-linear-gradient(90deg, var(--color-on-accent) 0 2px, transparent 2px 2.5rem) 0 100% / 100% 60% no-repeat,
+    repeating-linear-gradient(90deg, var(--color-on-accent) 0 1px, transparent 1px 1.25rem) 0 100% / 100% 40% no-repeat,
+    repeating-linear-gradient(90deg, var(--color-on-accent) 0 1px, transparent 1px 0.625rem) 0 100% / 100% 22% no-repeat,
+    var(--color-accent);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tape-intro {
+    transition: none;
+  }
+}
